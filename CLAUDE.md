@@ -1,3 +1,4 @@
+How can i use claud
 # CLAUDE.md — ZeroClaw (Claude Code)
 
 > **Shared instructions live in [`AGENTS.md`](./AGENTS.md).**
