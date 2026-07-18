@@ -54,6 +54,19 @@ cargo test --locked
 ./dev/ci.sh all
 ```
 
+### Visual Studio Code / Cursor
+
+Open the repo root as the workspace folder (not a nested crate). On first open, accept the recommended extensions from `.vscode/extensions.json` — especially **rust-analyzer** and **CodeLLDB**.
+
+| Surface | How to use it |
+|---|---|
+| Build / lint / test | **Terminal → Run Task…** (`Build: Debug`, `Lint: Clippy`, `Test: All`, …) |
+| Debug agent / gateway / daemon | **Run and Debug** → `Debug: Agent`, `Debug: Gateway`, … |
+| Full-stack hot reload | **Run and Debug** → `Dev: Full Stack` (Vite + `cargo watch` gateway) |
+| Coverage gutters | Run task `Test: Coverage Report`, then show gutters from the Coverage Gutters extension |
+
+Workspace settings already wire format-on-save to rust-analyzer/clippy (`-D warnings`), exclude `target/` from search/watchers, and associate `*.ftl` Fluent locale files.
+
 Pre-push hook opt-ins (set the env var to enable for one push):
 
 | Variable | Effect |

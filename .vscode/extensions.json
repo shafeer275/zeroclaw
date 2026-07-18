@@ -2,13 +2,16 @@
   "recommendations": [
     "rust-lang.rust-analyzer",
     "vadimcn.vscode-lldb",
+    "tamasfe.even-better-toml",
     "serayuzgur.crates",
-    "bungcip.better-toml",
     "usernamehw.errorlens",
     "eamodio.gitlens",
-    "tamasfe.even-better-toml",
+    "macabeus.vscode-fluent",
     "dbaeumer.vscode-eslint",
-    "oderwat.indent-rainbow",
-    "ryanluker.vscode-coverage-gutters"
+    "ryanluker.vscode-coverage-gutters",
+    "oderwat.indent-rainbow"
+  ],
+  "unwantedRecommendations": [
+    "bungcip.better-toml"
   ]
 }
