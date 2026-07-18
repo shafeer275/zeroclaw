@@ -1,22 +1,79 @@
 {
   "git.autofetch": true,
   "git.autofetchPeriod": 90,
-  "search.exclude": {
-    "**/target": true
+  "git.postCommitCommand": "push",
+
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+  "files.associations": {
+    "*.ftl": "fluent"
   },
   "files.watcherExclude": {
-    "**/target/**": true
+    "**/target/**": true,
+    "**/target-*/**": true,
+    "**/web/node_modules/**": true,
+    "**/web/dist/**": true,
+    "**/docs/book/book/**": true
   },
+
+  "search.exclude": {
+    "**/target": true,
+    "**/target-*": true,
+    "**/web/node_modules": true,
+    "**/web/dist": true,
+    "**/docs/book/book": true,
+    "**/Cargo.lock": true,
+    "**/lcov.info": true
+  },
+
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.rulers": [100],
+
   "[rust]": {
     "editor.defaultFormatter": "rust-lang.rust-analyzer"
   },
-  "editor.formatOnSave": true,
-  "editor.formatOnPaste": true,
-  "files.autoSave": "afterDelay",
-  "files.autoSaveDelay": 1000,
+  "[toml]": {
+    "editor.defaultFormatter": "tamasfe.even-better-toml"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[markdown]": {
+    "files.trimTrailingWhitespace": false
+  },
+
   "rust-analyzer.check.command": "clippy",
   "rust-analyzer.check.extraArgs": ["--", "-D", "warnings"],
-  "window.title": "${activeRepositoryBranchName}",
+  "rust-analyzer.cargo.allFeatures": false,
+  "rust-analyzer.procMacro.enable": true,
+  "rust-analyzer.cargo.buildScripts.enable": true,
+  "rust-analyzer.files.excludeDirs": [
+    "target",
+    "web/node_modules",
+    "docs/book/book",
+    "firmware"
+  ],
+
+  "evenBetterToml.formatter.alignEntries": false,
+  "evenBetterToml.formatter.reorderKeys": false,
+
+  "typescript.tsdk": "web/node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "eslint.workingDirectories": ["web"],
+
   "coverage-gutters.coverageFileNames": ["lcov.info"],
-  "git.postCommitCommand": "push"
+  "window.title": "${activeRepositoryBranchName}${separator}${rootName}"
 }

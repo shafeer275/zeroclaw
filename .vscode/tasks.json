@@ -144,8 +144,7 @@
       "command": "npm",
       "args": ["run", "dev"],
       "options": {
-        "cwd": "${workspaceFolder}/web",
-        "env": { "PATH": "/opt/homebrew/bin:${env:PATH}" }
+        "cwd": "${workspaceFolder}/web"
       },
       "isBackground": true,
       "problemMatcher": {

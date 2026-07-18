@@ -54,6 +54,32 @@ cargo test --locked
 ./dev/ci.sh all
 ```
 
+### Visual Studio Code / Cursor
+
+Requires **Rust ≥ 1.87** (`Cargo.toml` `rust-version`). If rust-analyzer fails with `edition2024` / feature errors, upgrade first:
+
+```bash
+rustup update stable && rustup default stable
+rustup component add rust-src rust-analyzer clippy rustfmt
+```
+
+Open the **repo root** as the workspace folder (not a nested crate), then install recommended extensions:
+
+```bash
+./dev/setup-vscode.sh
+# or: code .
+# then accept the prompt from .vscode/extensions.json
+```
+
+| Surface | How to use it |
+|---|---|
+| Build / lint / test | **Terminal → Run Task…** (`Build: Debug`, `Lint: Clippy`, `Test: All`, …) |
+| Debug agent / gateway / daemon | **Run and Debug** → `Debug: Agent`, `Debug: Gateway`, … |
+| Full-stack hot reload | **Run and Debug** → `Dev: Full Stack` (Vite + `cargo watch` gateway) |
+| Coverage gutters | Run task `Test: Coverage Report`, then show gutters from the Coverage Gutters extension |
+
+Workspace settings wire format-on-save to rust-analyzer/clippy (`-D warnings`), exclude `target/` from search/watchers, and associate `*.ftl` Fluent locale files.
+
 Pre-push hook opt-ins (set the env var to enable for one push):
 
 | Variable | Effect |
