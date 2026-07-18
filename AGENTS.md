@@ -221,3 +221,12 @@ Dev-operational contracts — files consumed by AI coding skills and development
 - `@docs/book/src/developing/extension-examples.md` — adding providers, channels, tools, peripherals; tool shared-state contract; architecture boundary rules
 - `@docs/book/src/contributing/privacy.md` — privacy rules and neutral-placeholder palette
 - `@docs/book/src/maintainers/superseding.md` — superseded-PR attribution, PR/commit templates, handoff template
+
+## Cursor Cloud specific instructions
+
+The startup/update script installs and defaults the CI-pinned Rust `1.93.0` (with `rustfmt` + `clippy`) and runs `cargo fetch --locked`. Build/lint/test/run all work natively with plain `cargo` — no Docker needed. Notes:
+
+- **Toolchain matters for the clippy gate.** This workspace is edition 2024 (needs Rust ≥ 1.85; MSRV is 1.87). The base image ships an older Rust that cannot build it. Use the pinned `1.93.0`: newer stable toolchains (e.g. 1.97) add clippy lints that fail `cargo clippy --all-targets -- -D warnings` even though the code is unchanged. The `Commands` section lists the three gate commands (`fmt`, `clippy`, `test`).
+- **`cargo test` scope.** Run from the repo root, `cargo test` tests only the root `zeroclawlabs` package (its unit tests plus the `component`/`integration`/`system`/`architecture` suites, ~862 tests) — this matches CI (`dev/ci.sh`). The `live` suite is `#[ignore]` and needs real provider credentials. Per-crate tests: `cargo test -p <crate>`.
+- **`dev/ci.sh` runs everything inside Docker** and is not required here; native `cargo` is faster for local iteration.
+- **Running the agent end-to-end** needs a config dir (`$ZEROCLAW_CONFIG_DIR`, else `~/.zeroclaw/`) and a reachable LLM. For a no-credential smoke test, point a `custom` provider at a local OpenAI-compatible endpoint: `[providers.models.custom.<alias>]` with `uri = "http://127.0.0.1:<port>/v1"` (ZeroClaw appends `/chat/completions`) + any `api_key`, an `[agents.<alias>]` referencing it, and a `[risk_profiles.<alias>]`. Then `zeroclaw agent -a <alias> -m "..."` for a one-shot turn. Config is validated at agent startup (there is no `zeroclaw config validate` subcommand).
