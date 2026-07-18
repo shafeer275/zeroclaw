@@ -1,0 +1,4 @@
+{
+  "$schema": "https://www.cursor.com/schemas/environment.schema.json",
+  "install": "rustup toolchain install 1.93.0 --profile minimal -c rustfmt -c clippy\nrustup default 1.93.0\ncargo fetch --locked"
+}
